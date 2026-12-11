@@ -1,0 +1,25 @@
+{
+  "fields": [
+    {
+      "path": "package.json",
+      "pattern": "^  \"version\": \"(?P<version>\\d+\\.\\d+\\.\\d+)\",?$"
+    },
+    {
+      "path": "tempoch-node/package.json",
+      "pattern": "^  \"version\": \"(?P<version>\\d+\\.\\d+\\.\\d+)\",?$"
+    },
+    {
+      "path": "tempoch-web/package.json",
+      "pattern": "^  \"version\": \"(?P<version>\\d+\\.\\d+\\.\\d+)\",?$"
+    },
+    {
+      "path": "tempoch-node/package-lock.json",
+      "pattern": "^  \"version\": \"(?P<version>\\d+\\.\\d+\\.\\d+)\",?$"
+    },
+    {
+      "path": "tempoch-node/package-lock.json",
+      "pattern": "^      \"name\": \"@siderust/tempoch\",\\n      \"version\": \"(?P<version>\\d+\\.\\d+\\.\\d+)\",$"
+    }
+  ],
+  "cargo_locks": []
+}
