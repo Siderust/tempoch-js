@@ -14,8 +14,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          submodules: true
           persist-credentials: false
+      - run: git submodule update --init -- .github/devops
       - uses: ./.github/devops/actions/setup-commitizen
       - name: Rehearse release without pushing
         shell: bash
