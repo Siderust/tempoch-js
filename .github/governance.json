@@ -1,0 +1,21 @@
+{
+  "changelog": "CHANGELOG.md",
+  "version_fields": [
+    {
+      "file": ".cz.toml",
+      "pattern": "^version[[:space:]]*="
+    },
+    {
+      "file": "package.json",
+      "pattern": "^  \"version\":"
+    },
+    {
+      "file": "tempoch-node/package.json",
+      "pattern": "^  \"version\":"
+    },
+    {
+      "file": "tempoch-web/package.json",
+      "pattern": "^  \"version\":"
+    }
+  ]
+}
