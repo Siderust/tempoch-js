@@ -1,3 +1,6 @@
 [submodule "tempoch"]
 	path = tempoch
 	url = git@github.com:Siderust/tempoch.git
+[submodule ".github/devops"]
+	path = .github/devops
+	url = https://github.com/Siderust/DevOps.git
