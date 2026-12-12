@@ -27,17 +27,11 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: Siderust/DevOps/actions/setup-js-bindings@f12805a369a537134244ed8ecd216bcf435620df
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: npm
-          cache-dependency-path: tempoch-node/package-lock.json
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: |
-            tempoch-node -> target
-      - run: ./scripts/ci.sh install
+          node-workspace: tempoch-node
+          cargo-target: target
       - run: ./scripts/ci.sh format
 
   lint:
@@ -48,17 +42,11 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: Siderust/DevOps/actions/setup-js-bindings@f12805a369a537134244ed8ecd216bcf435620df
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: npm
-          cache-dependency-path: tempoch-node/package-lock.json
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: |
-            tempoch-node -> target
-      - run: ./scripts/ci.sh install
+          node-workspace: tempoch-node
+          cargo-target: target
       - run: ./scripts/ci.sh lint
 
   build:
@@ -69,17 +57,11 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: Siderust/DevOps/actions/setup-js-bindings@f12805a369a537134244ed8ecd216bcf435620df
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: npm
-          cache-dependency-path: tempoch-node/package-lock.json
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: |
-            tempoch-node -> target
-      - run: ./scripts/ci.sh install
+          node-workspace: tempoch-node
+          cargo-target: target
       - run: BUILD_MODE=release ./scripts/ci.sh build
 
   test:
@@ -90,17 +72,11 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: Siderust/DevOps/actions/setup-js-bindings@f12805a369a537134244ed8ecd216bcf435620df
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: npm
-          cache-dependency-path: tempoch-node/package-lock.json
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: |
-            tempoch-node -> target
-      - run: ./scripts/ci.sh install
+          node-workspace: tempoch-node
+          cargo-target: target
       - run: ./scripts/ci.sh build
       - run: ./scripts/ci.sh test
 
@@ -113,17 +89,11 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: Siderust/DevOps/actions/setup-js-bindings@f12805a369a537134244ed8ecd216bcf435620df
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: npm
-          cache-dependency-path: tempoch-node/package-lock.json
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: |
-            tempoch-node -> target
-      - run: ./scripts/ci.sh install
+          node-workspace: tempoch-node
+          cargo-target: target
       - run: ./scripts/ci.sh build
       - run: ./scripts/ci.sh coverage
       - name: Document coverage scope
