@@ -13,7 +13,7 @@ crate-type = ["cdylib"]
 
 [dependencies]
 tempoch = { path = "../tempoch/tempoch" }
-qtty = "0.5.0"
+qtty = "0.4.1"
 chrono = "0.4"
 napi = { version = "2", features = ["napi6"] }
 napi-derive = "2"
